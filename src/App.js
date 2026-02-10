@@ -28,17 +28,17 @@ function App() {
     startIndex + rowsPerPage,
   );
 
-  const handlePrevious = () => {
-    if (currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-    }
-  };
+  // const handlePrevious = () => {
+  //   if (currentPage > 1) {
+  //     setCurrentPage(currentPage - 1);
+  //   }
+  // };
 
-  const handleNext = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage(currentPage + 1);
-    }
-  };
+  // const handleNext = () => {
+  //   if (currentPage < totalPages) {
+  //     setCurrentPage(currentPage + 1);
+  //   }
+  // };
 
   return (
     <div className="app">
@@ -67,7 +67,10 @@ function App() {
       </table>
 
       <div className="pagination">
-        <button onClick={handlePrevious} disabled={currentPage === 1}>
+        <button
+          onClick={() => setCurrentPage((prev) => prev - 1)}
+          disabled={currentPage === 1}
+        >
           Previous
         </button>
 
@@ -75,7 +78,10 @@ function App() {
           Page {currentPage} of {totalPages}
         </span>
 
-        <button onClick={handleNext} disabled={currentPage === totalPages}>
+        <button
+          onClick={() => setCurrentPage((prev) => prev + 1)}
+          disabled={currentPage === totalPages}
+        >
           Next
         </button>
       </div>
